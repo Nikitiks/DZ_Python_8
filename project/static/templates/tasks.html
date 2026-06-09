@@ -1,0 +1,25 @@
+{% extends "_layout.html" %}
+{% block tasks %}
+
+{% if tasks %}
+{% regroup tasks by category as categorylist %}
+
+{% for category in categorylist %}
+<h2>{{category.grouper}}</h2>
+<ol style='background-color:{% cycle 'lightblue' 'pink' 'yellow' 'coral' 'grey' %}'>
+    {% for task in category.list %}
+    <li>{{task.time}} -
+        {% if task.completed %}
+            <s>{{task.title}}</s>(виконано)
+        {% else %}
+            {{task.title}}
+        {% endif %}
+    </li>
+    {% endfor %}
+</ol>
+{% endfor %}
+
+{% else %}
+<p>На сьогодні задач немає</p>
+{% endif %}
+{% endblock tasks %}
